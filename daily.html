@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-intro"><span class="pill red-pill">WEATHERWISE MODULE</span><h2>7-day weather forecast</h2><p class="muted">Compare daily maximum and minimum temperatures, rainfall and UV outlook.</p></div>
+{% if "daily" != "about" %}
+<div class="panel search-panel"><label for="city-daily">LOCATION</label><div class="search-form"><input id="city-daily" value="Chennai" placeholder="Enter city name"><button onclick="loadWeather('daily')" type="button">Get forecast ↗</button></div><p class="small muted">Try a city such as Chennai, Mumbai, Delhi, London or Tokyo.</p></div>
+<div id="result-daily" class="result-area"><div class="empty-state"><div class="empty-icon">⌖</div><h3>Choose a location</h3><p>Enter a city above to load forecast information.</p></div></div>
+{% else %}
+<div class="grid two">
+ <div class="panel"><h3>Project overview</h3><p class="muted">WEATHERWISE is a nine-page weather forecasting website built with Python, Flask, HTML, CSS and JavaScript. It uses Open-Meteo's public weather services to retrieve current conditions and forecast data.</p><h3>Technology stack</h3><ul class="feature-list"><li>Python + Flask backend</li><li>Open-Meteo geocoding and forecast APIs</li><li>HTML5, CSS3 and JavaScript</li><li>Chart.js for visual analytics</li></ul></div>
+ <div class="panel"><h3>How to use</h3><ol class="feature-list"><li>Open any forecast page.</li><li>Enter a city name.</li><li>Select Get Forecast.</li><li>Review the returned weather information.</li></ol><h3>Forecast limitations</h3><p class="muted">Forecasts are model estimates. Extended forecasts are less certain than near-term forecasts. This educational project is not an official emergency-warning service.</p></div>
+</div>
+{% endif %}
+{% endblock %}
